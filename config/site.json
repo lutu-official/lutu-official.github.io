@@ -28,8 +28,8 @@
   "analytics": {
     "provider": "plausible",
     "domain": "lutu.co.za",
-    "enabled": false,
-    "_enabled": "Set true once the domain is live and the Plausible site is created. No cookie banner needed either way."
+    "enabled": true,
+    "_enabled": "On since 7 December 2026. js/quote.js injects the Plausible script on both language versions from these values; set false and it stops everywhere. No data arrives until lutu.co.za exists as a site in the Plausible account. Both privacy pages name Plausible \u2014 if you switch provider or turn this off, change them too."
   },
   "seasonBanner": {
     "enabled": true,

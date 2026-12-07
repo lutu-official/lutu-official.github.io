@@ -79,6 +79,22 @@
     });
   }
 
+  /* ---- analytics ----
+     Loaded from site.json so both language versions behave the same and one
+     switch turns it off. Plausible sets no cookies, so no banner is needed;
+     the privacy page names it. */
+  function loadAnalytics() {
+    var a = SITE.analytics;
+    if (!a || !a.enabled || a.provider !== 'plausible' || !a.domain) return;
+    if (document.querySelector('script[data-analytics]')) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.setAttribute('data-domain', a.domain);
+    s.setAttribute('data-analytics', 'plausible');
+    s.src = 'https://plausible.io/js/script.js';
+    document.head.appendChild(s);
+  }
+
   /* ---- season banner ---- */
   function renderBanner() {
     var sb = document.getElementById('season-banner');
@@ -100,6 +116,7 @@
     renderPacks();
     renderAddons();
     renderBanner();
+    loadAnalytics();
   }).catch(function (e) {
     /* config failed to load — the HTML already reads 'Price on request', so nothing breaks */
     if (window.console) console.warn('LUTU: pricing config unavailable', e);
