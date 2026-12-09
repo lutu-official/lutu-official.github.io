@@ -321,14 +321,33 @@
   <div class="wrap">
     <span class="eyebrow">اطلب عرض سعر</span>
     <h2>أخبرنا بما تبيعه ومتى تحتاجه.</h2>
-    <p class="lede" style="margin-top:1.25rem;max-width:620px">راسلنا بالعربية أو الإنجليزية. أخبرنا بما تبيعه، وكم عدد المنتجات تقريباً، ومتى تحتاج المحتوى. نعود إليك بعرض سعر خلال ٤٨ ساعة.</p>
+    <p class="lede" style="margin-top:1.25rem;max-width:620px">أسئلة قليلة تبني موجزاً ترسله إلينا على واتساب أو بالبريد، بالعربية أو الإنجليزية. ونعود إليك بعرض سعر خلال ٤٨ ساعة.</p>
+
+    <div class="brief" id="brief">
+      <div class="brief__form" id="brief-form">
+        <noscript>
+          <p>يحتاج هذا النموذج إلى جافاسكريبت. راسلنا مباشرةً &mdash; أخبرنا بما تبيعه، وكم عدد المنتجات تقريباً، ومتى تحتاج المحتوى.</p>
+        </noscript>
+      </div>
+
+      <div class="brief__out">
+        <p class="brief__route" id="brief-route" hidden></p>
+        <h3 class="brief__heading">موجزك</h3>
+        <pre class="brief__pre" id="brief-out">أكمل الأسئلة أعلاه ليظهر موجزك.</pre>
+        <div class="brief__actions" id="brief-actions" hidden>
+          <a class="btn btn--primary" id="brief-wa" data-where="brief" href="https://wa.me/27824617739">أرسل لي هذا الموجز</a>
+          <a class="btn btn--ghost" id="brief-email" style="color:#FAF7F2;border-color:#FAF7F2" href="mailto:hello@lutu.co.za">أرسله بالبريد الإلكتروني بدلاً من ذلك</a>
+        </div>
+        <p class="fine" style="margin-top:1.25rem">نردّ خلال ٤٨ ساعة. لا حساب، ولا تقويم، ولا نموذج يُرسل إلى أي مكان &mdash; يفتح هذا الزر واتساب ومعه موجزك مكتوباً.</p>
+      </div>
+    </div>
 
     <div class="contact-actions" style="margin-top:2.5rem">
-      <a class="btn btn--primary" data-where="enquiry" href="https://wa.me/27824617739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%AA%D9%88%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">راسلنا على واتساب</a>
+      <a class="btn btn--ghost" style="color:#FAF7F2;border-color:#FAF7F2" data-where="enquiry" href="https://wa.me/27824617739?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%AA%D9%88%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">أو راسلنا مباشرةً</a>
       <a class="btn btn--ghost" style="color:#FAF7F2;border-color:#FAF7F2" href="mailto:hello@lutu.co.za?subject=%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">البريد: hello@lutu.co.za</a>
     </div>
 
-    <p class="fine" style="margin-top:2rem;max-width:620px">لا نموذج ولا تقويم ولا حساب تنشئه. شخص حقيقي يقرأ كل رسالة. نرجو عدم شحن أي منتج قبل تأكيد عرض السعر.</p>
+    <p class="fine" style="margin-top:2rem;max-width:620px">شخص حقيقي يقرأ كل رسالة. نرجو عدم شحن أي منتج قبل تأكيد عرض السعر.</p>
   </div>
 </section>
 
@@ -412,5 +431,6 @@
 }
 </script>
 <script src="/js/quote.js" defer></script>
+<script src="/js/brief.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "_README": "EVERY price on the site comes from this file. Nothing is hard-coded anywhere else. Set `price` values in whole USD. While a price is 0 the site shows 'Price on request' instead of $0, and the quote builder refuses to show a total.",
+  "_README": "EVERY price on the site comes from this file. Nothing is hard-coded anywhere else. Set `price` values in whole USD. While a price is 0 or null the site shows 'Price on request' instead of $0.",
   "currency": "USD",
   "currencySymbol": "$",
   "depositPercent": 50,
@@ -77,7 +77,7 @@
   },
   "base": {
     "price": 0,
-    "_price": "Base price the quote builder starts from before any options are added. Equivalent to the Ramadan & Eid pack baseline: 1 shoot day, 1 model, standard location, 30 images, 10 videos."
+    "_price": "Base price a quote starts from before any options are added. Equivalent to the Ramadan & Eid pack baseline: 1 shoot day, 1 model, standard location, 30 images, 10 videos."
   },
   "options": {
     "category": {

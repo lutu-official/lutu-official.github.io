@@ -70,7 +70,7 @@ Ramadan and Eid content has to be made. Ramadan 2027 begins around 8 February 20
 
 ## Pages
 
-- https://lutu.co.za/ — English home, offer, quote builder, locations, FAQ, enquiry
+- https://lutu.co.za/ — English home, the two ways to work, categories, packs, brief form, FAQ
 - https://lutu.co.za/ar/ — Arabic home (same content, right-to-left)
 - https://lutu.co.za/privacy/ — privacy policy (POPIA and PDPL)
 - https://lutu.co.za/terms/ — terms of service

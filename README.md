@@ -6,9 +6,11 @@ Static site. No framework, no build step. HTML, CSS and about 200 lines of vanil
 /index.html            English home (one page)
 /ar/index.html         Arabic home, RTL — DRAFT, Turki to review
 /css/style.css         all styling, CSS variables at the top
-/js/quote.js           quote builder + analytics events (the only JS)
+/js/quote.js           pack prices, season banner, analytics events
+/js/brief.js           the category brief form (reads /config/brief.json)
 /config/pricing.json   EVERY price lives here
 /config/site.json      contact details, social handles, switches
+/config/brief.json     the brief form: questions, choices, conditionals, routing
 /fonts/                self-hosted woff2 (Cormorant, Inter, IBM Plex Sans Arabic)
 /privacy/ /terms/ /licence/        legal drafts (EN)
 /ar/privacy/ /ar/terms/ /ar/licence/   legal drafts (AR)
@@ -33,7 +35,7 @@ Then open http://localhost:8000 and http://localhost:8000/ar/
 All of them are in `config/pricing.json`. Nothing is hard-coded anywhere else.
 
 - Every price is in whole US dollars. While a price is `0`, the site shows **"Price on request"**
-  instead of `$0`, and the quote builder refuses to show a total. That is deliberate — set the
+  instead of `$0`. That is deliberate — set the
   numbers and the totals start working on their own.
 - `depositPercent` — currently 50.
 - `minimumOrder` — set above 0 to enforce a floor.
