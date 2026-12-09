@@ -63,23 +63,24 @@ page itself.
 |---|---|---|
 | Hero | AI-generated impression of the Cape coast (`/assets/hero-coast.webp`) | a line under the hero |
 | Locations | four AI reference images (`/assets/loc-*.webp`) | a label on each card |
-| Categories | six hand-drawn SVGs (`/assets/cat/*.svg`) | a PLACEHOLDER badge on each |
+| Categories | six AI reference images (`/assets/cat/*.webp`) | a label on each card |
 
-The category drawings are deliberately drawings, not fake photographs: line art
-in the brand palette, one object per category. They are tiny (about 1 KB each)
-and have no text in them, so the same file serves both languages - the category
-name is the card's `<h3>`, and the badge is HTML.
+The category images are material and light studies, not product shots: no
+brand, no label, no packaging, no face, no hand. That line matters — a
+photograph of a perfume bottle under the words "Beauty, skincare and
+fragrance" reads as a client campaign you have already shot. The prompts are
+in `IMAGE-PROMPTS.md`; check any regeneration for stray text or a logo before
+using it.
 
 **To replace one with a real frame:**
 
 1. Put the photograph in `/assets/cat/` and point the `<img src>` at it in both
    `index.html` and `ar/index.html`.
-2. Delete that card's `<span class="cat__flag">` in both files.
-3. Rewrite the `alt` text to describe the photograph, dropping "Placeholder
-   graphic for" / "رسم مؤقت لفئة".
+2. Delete that card's `<span class="ph-label">` in both files.
+3. Rewrite the `alt` text to describe your photograph.
 
-When the last badge goes, delete the sentence under the grid that says the
-drawings are placeholders - in both languages.
+When the last label goes, delete the sentence under the grid that says the
+images are AI references - in both languages.
 
 Compress before committing. Aim under 250 KB each, 1600px on the long edge.
 
@@ -147,7 +148,7 @@ not on the page.
   do not appear.
 - No fake clients, logos, testimonials, numbers or awards. The "Our work" section does not
   exist yet; `caseStudies.enabled` in `config/site.json` is the switch for when it does.
-- Every placeholder image is visibly labelled as one.
+- Every image on the site is AI and is visibly labelled as such. No AI product, model or client work.
 - No other studio's work is shown or implied as LUTU's.
 
 ## Still open before launch

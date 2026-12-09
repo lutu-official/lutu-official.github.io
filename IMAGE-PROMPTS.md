@@ -36,6 +36,12 @@ off-white `#FAF7F2`, teal `#2F6B6B`.
 | Location — Ocean | `loc-ocean.webp` | 800×1200 |
 | Location — Mountain | `loc-mountain.webp` | 800×1200 |
 | Location — Garden | `loc-garden.webp` | 800×1200 |
+| Category — Fashion | `cat/fashion.webp` | 800×600 |
+| Category — Beauty | `cat/beauty.webp` | 800×600 |
+| Category — Food | `cat/food.webp` | 800×600 |
+| Category — Home | `cat/home.webp` | 800×600 |
+| Category — Hospitality | `cat/hospitality.webp` | 800×600 |
+| Category — Cars | `cat/cars.webp` | 800×600 |
 
 Every slot is filled. Nothing below needs generating unless you are replacing
 something. Full-resolution PNG sources are in `assets/_src-*.png`, gitignored.
@@ -156,3 +162,85 @@ it has to be real.
 
 The December test shoot in the sales pack is what produces it. These images
 buy you a site that looks finished until then.
+
+---
+
+## Category cards — 1280 × 960, landscape
+
+Generated December 2026, gpt-image-2.5-flare, downsized to 800×600 WebP.
+
+The category cards are the easiest place on this site to tell a lie, because a
+photograph of a perfume bottle beside the words "Beauty, skincare and
+fragrance" reads as a client's campaign. So these are **material and light
+studies, not product shots**: no brand, no label, no packaging, no face, no
+hand. Every prompt below says so explicitly, and the model still has to be
+told twice. Check every generation for stray text on a bottle or a logo on a
+cup before using it.
+
+They carry the same label as the location cards — *"AI reference image, not
+our photography"* — in both languages.
+
+### Fashion, abaya and modest wear
+
+> A landscape-format studio photograph of heavy unbranded charcoal fabric
+> draped over a plain form, filling the frame. Deep soft folds, raking side
+> light picking out the weave texture. No person, no face, no hands, no
+> garment construction, no buttons or seams, no logos, no text. Warm bone and
+> sand background, ink-dark cloth. Shot on medium format film, natural grain,
+> matte finish, slightly desaturated, quiet and minimal. Editorial material
+> study, not a product shot.
+
+### Beauty, skincare and fragrance
+
+> A landscape-format still-life photograph of a plain unlabelled frosted glass
+> bottle standing on a pale stone ledge, with a second smaller clear glass
+> vessel beside it. Hard afternoon light from the side casting long soft
+> shadows across the stone. Absolutely no label, no logo, no text, no
+> branding, no packaging, no cap detail, no people, no hands. Warm bone, sand
+> and pale grey palette with one cool glass highlight. Shot on medium format
+> film, natural grain, matte finish, slightly desaturated. Light and surface
+> study, quiet and minimal.
+
+### Food, coffee, dates and sweets
+
+> A landscape-format overhead still-life photograph of loose medjool dates and
+> scattered dark coffee beans on a pale stone surface, with a small plain
+> unglazed ceramic cup to one side. No packaging, no wrappers, no label, no
+> logo, no text, no branding, no people, no hands. Warm sand, bone and deep
+> brown palette. Soft directional window light, gentle shadows. Shot on medium
+> format film, natural grain, matte finish, slightly desaturated. Quiet and
+> minimal material study.
+
+### Home, gifting and lifestyle
+
+> A landscape-format still-life photograph of folded natural linen cloth
+> stacked beside a plain unglazed clay vessel on a pale plaster surface. Soft
+> morning light from the left, long gentle shadow. No label, no logo, no text,
+> no branding, no packaging, no people, no hands. Warm bone, oatmeal and sand
+> palette with one deeper clay tone. Shot on medium format film, natural
+> grain, matte finish, slightly desaturated. Calm, spacious, minimal.
+
+### Hospitality and travel
+
+> A landscape-format architectural photograph of an empty whitewashed
+> courtyard with a simple rounded arch opening onto bright daylight. Bare
+> plaster walls, a stone floor, a pool of hard sunlight falling through the
+> arch. Completely empty — no people, no furniture, no signage, no logos, no
+> text, no plants in pots. Warm bone and sand walls, deep cool shadow. Shot on
+> medium format film, natural grain, matte finish, slightly desaturated. Calm
+> and spacious, location reference.
+
+### Cars and outdoor gear
+
+> A landscape-format photograph of an empty gravel road curving away through
+> low dune scrub towards a wide pale horizon, Western Cape, South Africa. Late
+> afternoon side light, tyre tracks in the dust, dry grass at the verge.
+> Completely empty — no cars, no vehicles, no people, no buildings, no
+> signage, no logos, no text. Warm sand, bone and olive palette, long soft
+> shadows. Shot on medium format film, natural grain, matte finish, slightly
+> desaturated. Spacious location reference, not dramatic.
+
+No vehicle appears in the Cars image on purpose. A generated car is a
+generated *product*, and a Gulf brand that sells vehicles will recognise a
+model that does not exist. An empty road is a true statement about a location
+we can shoot on.
