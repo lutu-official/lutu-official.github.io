@@ -10,8 +10,8 @@
   "contact": {
     "email": "hello@lutu.co.za",
     "_email": "Live on Google Workspace since 24 November 2026 (alias on luca@bookednow.co.za, DKIM on). Change the address here only — every page reads it from this file.",
-    "whatsappNumber": "27824617739",
-    "_whatsappNumber": "CONFIRM this is the right number for LUTU. Digits only, international format, no + or spaces.",
+    "whatsappNumber": "",
+    "_whatsappNumber": "EMPTY ON PURPOSE. The number that was here was wrong and was removed on 15 December 2026. While this is empty the site offers email only and every WhatsApp button is gone. To switch WhatsApp back on, put the correct number here (digits only, international format, no + or spaces) and follow \"Putting WhatsApp back\" in README.md - the buttons are hard-coded in the HTML, not generated from this value.",
     "whatsappPrefill": "Hi LUTU, I'd like a quote for a shoot",
     "whatsappPrefillAr": "مرحباً لوتو، أود الحصول على عرض سعر لجلسة تصوير"
   },
@@ -29,7 +29,7 @@
     "provider": "plausible",
     "domain": "lutu.co.za",
     "enabled": true,
-    "_enabled": "On since 7 December 2026. js/quote.js injects the Plausible script on both language versions from these values; set false and it stops everywhere. No data arrives until lutu.co.za exists as a site in the Plausible account. Both privacy pages name Plausible \u2014 if you switch provider or turn this off, change them too."
+    "_enabled": "On since 7 December 2026. js/quote.js injects the Plausible script on both language versions from these values; set false and it stops everywhere. No data arrives until lutu.co.za exists as a site in the Plausible account. Both privacy pages name Plausible — if you switch provider or turn this off, change them too."
   },
   "seasonBanner": {
     "enabled": true,

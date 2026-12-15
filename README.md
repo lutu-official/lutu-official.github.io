@@ -86,6 +86,32 @@ images are AI references - in both languages.
 
 Compress before committing. Aim under 250 KB each, 1600px on the long edge.
 
+## Putting WhatsApp back
+
+WhatsApp was removed on 15 December 2026 because the number was wrong. To
+bring it back you need two things: the correct number in
+`config/site.json` under `contact.whatsappNumber`, and the buttons back in the
+HTML, which are not generated from that value.
+
+What to restore, in `index.html` and `ar/index.html` unless noted:
+
+1. Hero: a second `btn--primary` pointing at
+   `https://wa.me/<number>?text=<urlencoded prefill>`. The prefills are still
+   in `config/site.json` as `whatsappPrefill` / `whatsappPrefillAr`.
+2. Brief form: a `#brief-wa` button beside `#brief-email`, and in
+   `js/brief.js` the branch that sets its `href` from
+   `SITE.contact.whatsappNumber`, plus the `via` value in the `brief_sent`
+   event.
+3. Enquiry section: the "Or just message us" ghost button.
+4. Footer and `404.html`: the WhatsApp list item.
+5. `js/quote.js`: the click tracker currently watches `mailto:` links and
+   fires `email_click`; add back the `wa.me` branch and `whatsapp_click`.
+6. Copy: the brief lede and the "we reply within 48 hours" line in both pages
+   and in `js/brief.js` say the button opens your mail app.
+7. `privacy/index.html` and `ar/privacy/index.html`: WhatsApp as a channel and
+   as a category of data collected. `cancellation/index.html` too.
+8. `llms.txt`: the contact line.
+
 ## The brief form
 
 There is no form endpoint and there is no server. `/js/brief.js` renders the
@@ -155,15 +181,19 @@ not on the page.
 
 ## Still open before launch
 
-- **Customs wording.** The site now says only what is true without a courier's
+- **Customs wording.** The site says only what is true without a courier's
   sign-off: your courier files the declaration, the goods are temporary samples
   for a photographic shoot being returned afterwards, and the quote reference
-  goes on the paperwork. Get a courier (DHL, Aramex or a Cape Town clearing
+  goes on the paperwork. The "Some products need extra steps" box names no
+  value threshold and no specific permit for the same reason - the two
+  `[CONFIRM]` placeholders that used to sit in that copy were reworded out on
+  15 December 2026 and survive as HTML comments in `index.html`,
+  `ar/index.html` and the shipping policy. Get a courier (DHL, Aramex or a Cape Town clearing
   agent) to confirm the exact declaration wording and the correct ATA Carnet or
   temporary-import route, then tighten `/terms/` clause 6, the Customs card on
   the home page and the customs FAQ together, in both languages.
-- **WhatsApp number.** `config/site.json` still carries 27824617739 with a
-  CONFIRM note. Confirm it is the number LUTU should publish, or replace it.
+- **WhatsApp.** Removed on 15 December 2026 - the number on the site was wrong.
+  The site now offers email only. See "Putting WhatsApp back" below.
 - **Social handles.** None claimed as at 25 November 2026, so the footer Follow
   block and the JSON-LD `sameAs` were removed from both language versions.
   Claim @lutucreative, fill in `config/site.json`, then restore both.
