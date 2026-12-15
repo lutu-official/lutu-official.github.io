@@ -22,8 +22,8 @@ slot, add the label with it.
 The moment you have one real shoot, replace the hero and the share cards with
 real frames. Keep AI only for texture.
 
-**As of 15 December 2026 the hero, the English share card and three of the
-four location cards are real photographs.** The prompts for those slots are
+**As of 15 December 2026 the hero, both share cards and three of the four
+location cards are real photographs.** The prompts for those slots are
 kept below for the record, struck through in the table, but they no longer
 describe what is on the site.
 
@@ -36,7 +36,7 @@ off-white `#FAF7F2`, teal `#2F6B6B`.
 |---|---|---|---|
 | Hero | `hero-coast.webp` + `hero-coast-900.webp` | 1600×900, 900×507 | **Real photo** — Hout Bay from Chapman's Peak, `IMG_0125`, added 15 Dec 2026 |
 | Share card (EN) | `share-card.webp` | 1200×630 | **Real photo** — same frame as the hero, added 15 Dec 2026 |
-| Share card (AR) | `share-card-ar.webp` | 1200×630 | AI — dunes. Still to be replaced |
+| Share card (AR) | `share-card-ar.webp` | 1200×630 | **Real photo** — same frame as the hero, added 15 Dec 2026 |
 | Location — Atlantis Dunes | `loc-dunes.webp` | 800×1200 | AI — labelled on the card |
 | Location — Ocean | `loc-ocean.webp` | 800×1200 | **Real photo** — Atlantic sunset, `IMG_9874`, added 15 Dec 2026 |
 | Location — Mountain | `loc-mountain.webp` | 800×1200 | **Real photo** — Table Mountain over fynbos, `IMG_9916`, added 15 Dec 2026 |
@@ -48,22 +48,25 @@ off-white `#FAF7F2`, teal `#2F6B6B`.
 | Category — Hospitality | `cat/hospitality.webp` | 800×600 | AI — labelled on the card |
 | Category — Cars | `cat/cars.webp` | 800×600 | AI — labelled on the card |
 
-Seven AI slots left: the Arabic share card, Atlantis Dunes, and the six
-category cards. Every one of them that appears on a card is labelled. The
-Arabic share card is the one AI image with nowhere to carry a label — replace
-it next.
+Seven AI slots left: Atlantis Dunes and the six category cards. Every one of
+them sits on a card and every one is labelled. No AI image is left anywhere it
+cannot be labelled.
+
+The two share cards are byte-identical — the same crop of the same frame. They
+are kept as separate files so Arabic type can be set over one of them later
+without touching the English card.
 
 ### Real photographs on the site
 
 | File | Taken | Treatment |
 |---|---|---|
 | `hero-coast.webp`, `hero-coast-900.webp` | `IMG_0125.HEIC`, Dec 2025 | EXIF-rotated, 16:9 centre crop keeping the bay and the peaks, q82, metadata stripped |
-| `share-card.webp` | `IMG_0125.HEIC`, Dec 2025 | same frame, 1.9:1 crop, q82, metadata stripped |
+| `share-card.webp`, `share-card-ar.webp` | `IMG_0125.HEIC`, Dec 2025 | same frame, 1.9:1 crop, q82, metadata stripped |
 | `loc-mountain.webp` | `IMG_9916.HEIC`, Nov 2025 | 2:3 crop, sky reduced, q72, metadata stripped |
 | `loc-ocean.webp` | `IMG_9874.HEIC`, Nov 2025 | 2:3 crop with the garden lamp cropped out of the bottom right, q82, metadata stripped |
 | `loc-garden.webp` | `7c15ae59…JPG`, Oct 2025 | 2:3 centre crop, q72, metadata stripped |
 
-All five were stripped of EXIF, including GPS. Full-size rotated sources are in
+All six were stripped of EXIF, including GPS. Full-size rotated sources are in
 `assets/_src-*.png`, gitignored. Mountain and Valleys are at q72 rather than
 q82 only to hold them under 150 KB — dense foliage is expensive.
 
@@ -145,6 +148,12 @@ Sits behind the headline, so it must not fight the type.
 
 The title and description come from the meta tags. WhatsApp is the whole sales
 channel, so these are the highest-traffic images on the site.
+
+*Both cards were replaced on 15 December 2026 by a real photograph of Hout Bay
+from Chapman's Peak. The two prompts below are kept for the record and no
+longer describe what ships. The Arabic card was mirrored light so the AI
+composition suited a right-to-left layout; the real frame is symmetrical
+enough that both pages use the same crop.*
 
 ### English — light from the left
 
