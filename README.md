@@ -56,13 +56,16 @@ fallback has it inline.
 
 ## Swap the images
 
-Nothing on the site is LUTU's photography yet, and every image says so on the
-page itself.
+Since 15 December 2026 the hero, the English share card and three of the four
+location cards are Luca's own photographs. What is left is AI, and every AI
+image that sits on a card is labelled as one.
 
 | Where | What is there now | Marked as |
 |---|---|---|
-| Hero | AI-generated impression of the Cape coast (`/assets/hero-coast.webp`) | a line under the hero |
-| Locations | four AI reference images (`/assets/loc-*.webp`) | a label on each card |
+| Hero | real photo — Hout Bay from Chapman's Peak | nothing needed |
+| Share card (EN) | real photo — same frame | nothing needed |
+| Share card (AR) | AI dunes | **nothing — replace this next** |
+| Locations | three real photos; Atlantis Dunes still AI | a label on the dunes card only |
 | Categories | six AI reference images (`/assets/cat/*.webp`) | a label on each card |
 
 The category images are material and light studies, not product shots: no
@@ -148,7 +151,8 @@ not on the page.
   do not appear.
 - No fake clients, logos, testimonials, numbers or awards. The "Our work" section does not
   exist yet; `caseStudies.enabled` in `config/site.json` is the switch for when it does.
-- Every image on the site is AI and is visibly labelled as such. No AI product, model or client work.
+- Every AI image on a card is visibly labelled as one. No AI product, model or client work.
+- The Arabic share card is still AI and carries no label, because an og:image cannot. Replace it.
 - No other studio's work is shown or implied as LUTU's.
 
 ## Still open before launch

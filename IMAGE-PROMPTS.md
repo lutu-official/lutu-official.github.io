@@ -22,29 +22,52 @@ slot, add the label with it.
 The moment you have one real shoot, replace the hero and the share cards with
 real frames. Keep AI only for texture.
 
+**As of 15 December 2026 the hero, the English share card and three of the
+four location cards are real photographs.** The prompts for those slots are
+kept below for the record, struck through in the table, but they no longer
+describe what is on the site.
+
 Palette to stay inside: ink `#1A1816`, sand `#E8DFD1`, deep sand `#CDBFA8`,
 off-white `#FAF7F2`, teal `#2F6B6B`.
 
 ## What is on the site now
 
-| Slot | File | Size |
-|---|---|---|
-| Hero | `hero-coast.webp` + `hero-coast-900.webp` | 1600×900, 900×507 |
-| Share card (EN) | `share-card.webp` | 1200×630 |
-| Share card (AR) | `share-card-ar.webp` | 1200×630 |
-| Location — Atlantis Dunes | `loc-dunes.webp` | 800×1200 |
-| Location — Ocean | `loc-ocean.webp` | 800×1200 |
-| Location — Mountain | `loc-mountain.webp` | 800×1200 |
-| Location — Garden | `loc-garden.webp` | 800×1200 |
-| Category — Fashion | `cat/fashion.webp` | 800×600 |
-| Category — Beauty | `cat/beauty.webp` | 800×600 |
-| Category — Food | `cat/food.webp` | 800×600 |
-| Category — Home | `cat/home.webp` | 800×600 |
-| Category — Hospitality | `cat/hospitality.webp` | 800×600 |
-| Category — Cars | `cat/cars.webp` | 800×600 |
+| Slot | File | Size | Source |
+|---|---|---|---|
+| Hero | `hero-coast.webp` + `hero-coast-900.webp` | 1600×900, 900×507 | **Real photo** — Hout Bay from Chapman's Peak, `IMG_0125`, added 15 Dec 2026 |
+| Share card (EN) | `share-card.webp` | 1200×630 | **Real photo** — same frame as the hero, added 15 Dec 2026 |
+| Share card (AR) | `share-card-ar.webp` | 1200×630 | AI — dunes. Still to be replaced |
+| Location — Atlantis Dunes | `loc-dunes.webp` | 800×1200 | AI — labelled on the card |
+| Location — Ocean | `loc-ocean.webp` | 800×1200 | **Real photo** — Atlantic sunset, `IMG_9874`, added 15 Dec 2026 |
+| Location — Mountain | `loc-mountain.webp` | 800×1200 | **Real photo** — Table Mountain over fynbos, `IMG_9916`, added 15 Dec 2026 |
+| Location — Valleys (was Garden) | `loc-garden.webp` | 800×1200 | **Real photo** — tree over vineyards, added 15 Dec 2026 |
+| Category — Fashion | `cat/fashion.webp` | 800×600 | AI — labelled on the card |
+| Category — Beauty | `cat/beauty.webp` | 800×600 | AI — labelled on the card |
+| Category — Food | `cat/food.webp` | 800×600 | AI — labelled on the card |
+| Category — Home | `cat/home.webp` | 800×600 | AI — labelled on the card |
+| Category — Hospitality | `cat/hospitality.webp` | 800×600 | AI — labelled on the card |
+| Category — Cars | `cat/cars.webp` | 800×600 | AI — labelled on the card |
 
-Every slot is filled. Nothing below needs generating unless you are replacing
-something. Full-resolution PNG sources are in `assets/_src-*.png`, gitignored.
+Seven AI slots left: the Arabic share card, Atlantis Dunes, and the six
+category cards. Every one of them that appears on a card is labelled. The
+Arabic share card is the one AI image with nowhere to carry a label — replace
+it next.
+
+### Real photographs on the site
+
+| File | Taken | Treatment |
+|---|---|---|
+| `hero-coast.webp`, `hero-coast-900.webp` | `IMG_0125.HEIC`, Dec 2025 | EXIF-rotated, 16:9 centre crop keeping the bay and the peaks, q82, metadata stripped |
+| `share-card.webp` | `IMG_0125.HEIC`, Dec 2025 | same frame, 1.9:1 crop, q82, metadata stripped |
+| `loc-mountain.webp` | `IMG_9916.HEIC`, Nov 2025 | 2:3 crop, sky reduced, q72, metadata stripped |
+| `loc-ocean.webp` | `IMG_9874.HEIC`, Nov 2025 | 2:3 crop with the garden lamp cropped out of the bottom right, q82, metadata stripped |
+| `loc-garden.webp` | `7c15ae59…JPG`, Oct 2025 | 2:3 centre crop, q72, metadata stripped |
+
+All five were stripped of EXIF, including GPS. Full-size rotated sources are in
+`assets/_src-*.png`, gitignored. Mountain and Valleys are at q72 rather than
+q82 only to hold them under 150 KB — dense foliage is expensive.
+
+Nothing below needs generating unless you are replacing something.
 
 ---
 
@@ -62,6 +85,8 @@ read as one body of work. Downsized to 800×1200 WebP for the site.
 
 ### Ocean
 
+*Superseded 15 December 2026 by a real photograph. Kept for the record.*
+
 > A portrait-format photograph of the Atlantic coastline near Cape Town in
 > cold overcast light. Dark wet granite boulders in the foreground, pale sand,
 > a flat silver sea meeting a long low horizon high in the frame. Completely
@@ -72,6 +97,8 @@ read as one body of work. Downsized to 800×1200 WebP for the site.
 > natural grain, matte finish, slightly desaturated.
 
 ### Mountain
+
+*Superseded 15 December 2026 by a real photograph. Kept for the record.*
 
 > A portrait-format photograph of Table Mountain, Cape Town, seen from a
 > distance across empty ground — its long flat summit plateau and steep
@@ -85,6 +112,9 @@ read as one body of work. Downsized to 800×1200 WebP for the site.
 > finish.
 
 ### Garden
+
+*Superseded 15 December 2026 by a real photograph, and the card is now called
+Valleys. Kept for the record.*
 
 > A portrait-format photograph of a shaded private garden in Cape Town: a high
 > whitewashed lime-plaster wall on one side, mature dark-green foliage and a
