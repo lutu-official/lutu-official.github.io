@@ -129,8 +129,8 @@
   window.lutuTrack = track;
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
-    if (a) track('whatsapp_click', { where: a.getAttribute('data-where') || 'page' });
+    var a = e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (a) track('email_click', { where: a.getAttribute('data-where') || 'page' });
     var ls = e.target.closest ? e.target.closest('.lang-switch') : null;
     if (ls) track('language_switch', { to: ls.getAttribute('hreflang') || '' });
   });

@@ -1,7 +1,7 @@
 /* LUTU category brief form.
    Questions come from /config/brief.json — never hard-code one here.
    The form produces a brief, not a price. Nothing is submitted to a server:
-   the finished brief is handed to WhatsApp or email for the client to send. */
+   the finished brief is handed to the client's mail app for them to send. */
 (function () {
   'use strict';
 
@@ -15,17 +15,15 @@
   var T = AR ? {
     choose:   '— اختر —',
     send:     'أرسل لي هذا الموجز',
-    sendMail: 'أرسله بالبريد الإلكتروني بدلاً من ذلك',
     heading:  'موجزك',
-    reply:    'نردّ خلال ٤٨ ساعة. لا حساب، ولا تقويم، ولا نموذج يُرسل إلى أي مكان — يفتح هذا الزر واتساب ومعه موجزك مكتوباً.',
+    reply:    'نردّ خلال ٤٨ ساعة. لا حساب، ولا تقويم، ولا نموذج يُرسل إلى أي مكان — يفتح هذا الزر بريدك ومعه موجزك مكتوباً.',
     missing:  'أكمل الأسئلة أعلاه ليظهر موجزك.',
     intro:    'مرحباً لوتو، هذا موجزي:'
   } : {
     choose:   '— choose —',
     send:     'Send me this brief',
-    sendMail: 'Send it by email instead',
     heading:  'Your brief',
-    reply:    'We reply within 48 hours. No account, no calendar, and nothing is submitted anywhere — the button opens WhatsApp with your brief written out.',
+    reply:    'We reply within 48 hours. No account, no calendar, and nothing is submitted anywhere — the button opens your mail app with the brief written out.',
     missing:  'Answer the questions above and your brief appears here.',
     intro:    'Hi LUTU, here is my brief:'
   };
@@ -148,11 +146,7 @@
     if (!ready) return;
 
     var text = encodeURIComponent(briefText());
-    var wa = document.getElementById('brief-wa');
     var em = document.getElementById('brief-email');
-    if (wa && SITE.contact && SITE.contact.whatsappNumber) {
-      wa.href = 'https://wa.me/' + SITE.contact.whatsappNumber + '?text=' + text;
-    }
     if (em && SITE.contact && SITE.contact.email) {
       em.href = 'mailto:' + SITE.contact.email +
                 '?subject=' + encodeURIComponent(AR ? 'موجز تصوير' : 'Shoot brief') +
@@ -170,17 +164,17 @@
     var shell = document.getElementById('brief');
     if (shell) shell.classList.add('brief--ready');
   }).catch(function (e) {
-    /* config failed to load — the WhatsApp and email buttons below the form
-       still work, so the client is never stranded */
+    /* config failed to load — the email buttons below the form still work,
+       so the client is never stranded */
     if (window.console) console.warn('LUTU: brief config unavailable', e);
   });
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('#brief-wa, #brief-email') : null;
+    var a = e.target.closest ? e.target.closest('#brief-email') : null;
     if (a && window.lutuTrack) {
       var c = categoryChoice();
       window.lutuTrack('brief_sent', {
-        via: a.id === 'brief-wa' ? 'whatsapp' : 'email',
+        via: 'email',
         category: answers.category || '',
         route: c ? c.route : ''
       });
