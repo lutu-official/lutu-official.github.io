@@ -6,9 +6,11 @@ Static site. No framework, no build step. HTML, CSS and about 200 lines of vanil
 /index.html            English home (one page)
 /ar/index.html         Arabic home, RTL — DRAFT, Turki to review
 /css/style.css         all styling, CSS variables at the top
-/js/quote.js           quote builder + analytics events (the only JS)
+/js/quote.js           pack prices, season banner, analytics events
+/js/brief.js           the category brief form (reads /config/brief.json)
 /config/pricing.json   EVERY price lives here
 /config/site.json      contact details, social handles, switches
+/config/brief.json     the brief form: questions, choices, conditionals, routing
 /fonts/                self-hosted woff2 (Cormorant, Inter, IBM Plex Sans Arabic)
 /privacy/ /terms/ /licence/        legal drafts (EN)
 /ar/privacy/ /ar/terms/ /ar/licence/   legal drafts (AR)
@@ -33,7 +35,7 @@ Then open http://localhost:8000 and http://localhost:8000/ar/
 All of them are in `config/pricing.json`. Nothing is hard-coded anywhere else.
 
 - Every price is in whole US dollars. While a price is `0`, the site shows **"Price on request"**
-  instead of `$0`, and the quote builder refuses to show a total. That is deliberate — set the
+  instead of `$0`. That is deliberate — set the
   numbers and the totals start working on their own.
 - `depositPercent` — currently 50.
 - `minimumOrder` — set above 0 to enforce a floor.
@@ -52,26 +54,47 @@ To switch the email from `hello@lutu.co.za` to `hello@lutu.co.za`, change
 `contact.email` — and also search the HTML for `mailto:` once, because the no-JavaScript form
 fallback has it inline.
 
-## Swap the photographs
+## Swap the images
 
-Every image on the site is currently a labelled placeholder — a striped block for locations,
-a CSS gradient for the hero. There are no image files to replace yet.
+Nothing on the site is LUTU's photography yet, and every image says so on the
+page itself.
 
-When real photographs exist, put them in `/assets/` and:
+| Where | What is there now | Marked as |
+|---|---|---|
+| Hero | AI-generated impression of the Cape coast (`/assets/hero-coast.webp`) | a line under the hero |
+| Locations | four AI reference images (`/assets/loc-*.webp`) | a label on each card |
+| Categories | six AI reference images (`/assets/cat/*.webp`) | a label on each card |
 
-- **Hero** — replace the `<div class="hero__media" style="background:linear-gradient(...)">`
-  in `index.html` and `ar/index.html` with `<img src="/assets/hero.jpg" alt="…">`.
-- **Locations** — replace each `<div class="ph">Placeholder — …</div>` with
-  `<img src="/assets/location-dunes.jpg" alt="…" loading="lazy">` and delete the
-  `<span class="ph-label">Placeholder image</span>` beneath it.
+The category images are material and light studies, not product shots: no
+brand, no label, no packaging, no face, no hand. That line matters — a
+photograph of a perfume bottle under the words "Beauty, skincare and
+fragrance" reads as a client campaign you have already shot. The prompts are
+in `IMAGE-PROMPTS.md`; check any regeneration for stray text or a logo before
+using it.
+
+**To replace one with a real frame:**
+
+1. Put the photograph in `/assets/cat/` and point the `<img src>` at it in both
+   `index.html` and `ar/index.html`.
+2. Delete that card's `<span class="ph-label">` in both files.
+3. Rewrite the `alt` text to describe your photograph.
+
+When the last label goes, delete the sentence under the grid that says the
+images are AI references - in both languages.
 
 Compress before committing. Aim under 250 KB each, 1600px on the long edge.
 
-## Turn on the enquiry form
+## The brief form
 
-Create a form at Formspree (or Netlify Forms) and put the endpoint in
-`config.forms.endpoint`. Until that is set, the form falls back to a `mailto:` submission so
-it still does something. A honeypot field (`_gotcha`) is already in place.
+There is no form endpoint and there is no server. `/js/brief.js` renders the
+questions from `/config/brief.json`, builds a plain-text brief from the
+answers, and hands it to WhatsApp or `mailto:` for the client to send. Nothing
+is posted anywhere, which is just as well - GitHub Pages could not receive it.
+
+To change the questions, edit `/config/brief.json` only. Each question carries
+its English and Arabic label; `showIf` decides when it appears; a category's
+`route` (`ship` or `location`) decides whether the form asks about shipping or
+says come and shoot in Cape Town.
 
 ## Turn on analytics
 
@@ -79,7 +102,7 @@ it still does something. A honeypot field (`_gotcha`) is already in place.
 2. Set `analytics.enabled: true` in `config/site.json`.
 3. Uncomment the Plausible `<script>` in the `<head>` of `index.html` and `ar/index.html`.
 
-Events already wired: `whatsapp_click`, `quote_sent`, `pack_chosen`, `language_switch`.
+Events already wired: `whatsapp_click`, `brief_sent`, `language_switch`.
 No cookie banner is needed — the site sets no cookies.
 
 ## Deploy
@@ -106,17 +129,18 @@ Google Workspace and are unrelated to hosting.
 
 ### No forms
 
-GitHub Pages serves static files only and cannot process a form. The site
-deliberately has none: enquiries come in by WhatsApp and email. If a form
-is ever needed it requires a third-party service (Formspree or similar),
-and the privacy policy must disclose that processor again.
+GitHub Pages serves static files only and cannot process a form. The brief
+form on the home page never submits: it builds text and hands it to
+WhatsApp or mail. Nothing reaches a server, so there is no processor to
+disclose. If a real submitting form is ever added it needs a third-party
+service, and the privacy policy must disclose that processor.
 
 
 ## Things deliberately not built
 
 Client accounts, a client portal, live AI image tools, a newsletter popup, a chatbot, and a
-booking calendar. Payment is not taken on the site — there is a marked comment in the quote
-builder summary of both language versions showing where a deposit link goes later.
+booking calendar. Payment is not taken on the site — a deposit link goes out with the quote,
+not on the page.
 
 ## Honesty rules this site is built to
 
@@ -124,7 +148,7 @@ builder summary of both language versions showing where a deposit link goes late
   do not appear.
 - No fake clients, logos, testimonials, numbers or awards. The "Our work" section does not
   exist yet; `caseStudies.enabled` in `config/site.json` is the switch for when it does.
-- Every placeholder image is visibly labelled as one.
+- Every image on the site is AI and is visibly labelled as such. No AI product, model or client work.
 - No other studio's work is shown or implied as LUTU's.
 
 ## Still open before launch

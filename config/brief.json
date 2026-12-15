@@ -1,0 +1,355 @@
+{
+  "_README": "The category brief form. One source for both languages. Questions render in order; a question appears only when its showIf passes. 'route' on a category decides whether we talk about shipping (ship) or about coming to Cape Town (location). No prices live here - the form produces a brief, not a quote.",
+  "routes": {
+    "ship": {
+      "noteEn": "You courier your products to Cape Town, we shoot them here. Please don't ship anything until a quote is confirmed.",
+      "noteAr": "ترسل منتجاتك إلى كيب تاون عبر شركة شحن، ونصوّرها هنا. من فضلك لا تشحن أي شيء قبل تأكيد عرض السعر."
+    },
+    "location": {
+      "noteEn": "This one is shot on location, not shipped. Come and shoot with us in Cape Town, or send your team. We quote it per project.",
+      "noteAr": "هذا النوع يُصوَّر في الموقع ولا يُشحن. تعال وصوّر معنا في كيب تاون، أو أرسل فريقك. ونسعّره حسب المشروع."
+    }
+  },
+  "questions": [
+    {
+      "id": "category",
+      "labelEn": "What are we shooting?",
+      "labelAr": "ماذا نصوّر؟",
+      "choices": [
+        {
+          "id": "fashion",
+          "route": "ship",
+          "labelEn": "Fashion, abaya and modest wear",
+          "labelAr": "الأزياء والعباءات والملابس المحتشمة"
+        },
+        {
+          "id": "beauty",
+          "route": "ship",
+          "labelEn": "Beauty, skincare and fragrance",
+          "labelAr": "التجميل والعناية بالبشرة والعطور"
+        },
+        {
+          "id": "food",
+          "route": "ship",
+          "labelEn": "Food, coffee, dates and sweets",
+          "labelAr": "الأطعمة والقهوة والتمور والحلويات"
+        },
+        {
+          "id": "home",
+          "route": "ship",
+          "labelEn": "Home, gifting and lifestyle",
+          "labelAr": "المنزل والهدايا ونمط الحياة"
+        },
+        {
+          "id": "hospitality",
+          "route": "location",
+          "labelEn": "Hospitality and travel",
+          "labelAr": "الضيافة والسفر"
+        },
+        {
+          "id": "cars",
+          "route": "location",
+          "labelEn": "Cars and outdoor gear",
+          "labelAr": "السيارات ومعدات الأنشطة الخارجية"
+        },
+        {
+          "id": "other",
+          "route": "ship",
+          "labelEn": "Something else",
+          "labelAr": "شيء آخر"
+        }
+      ],
+      "briefLabelEn": "Category",
+      "briefLabelAr": "الفئة"
+    },
+    {
+      "id": "otherWhat",
+      "type": "text",
+      "labelEn": "Tell us what it is",
+      "labelAr": "أخبرنا ما هو",
+      "placeholderEn": "e.g. jewellery, prayer mats, electronics",
+      "placeholderAr": "مثلاً: مجوهرات، سجّادات صلاة، إلكترونيات",
+      "showIf": {
+        "field": "category",
+        "in": [
+          "other"
+        ]
+      },
+      "briefLabelEn": "What it is",
+      "briefLabelAr": "ما هو"
+    },
+    {
+      "id": "shootType",
+      "labelEn": "Shoot type",
+      "labelAr": "نوع التصوير",
+      "choices": [
+        {
+          "id": "productOnly",
+          "labelEn": "Product only (clean tabletop or studio)",
+          "labelAr": "المنتج فقط (طاولة نظيفة أو استوديو)"
+        },
+        {
+          "id": "productLocation",
+          "labelEn": "Product in a Cape Town location",
+          "labelAr": "المنتج في موقع بكيب تاون"
+        },
+        {
+          "id": "lifestyle",
+          "labelEn": "Lifestyle with people",
+          "labelAr": "نمط حياة مع أشخاص"
+        },
+        {
+          "id": "campaign",
+          "labelEn": "Full campaign (photo and video)",
+          "labelAr": "حملة كاملة (صور وفيديو)"
+        }
+      ],
+      "briefLabelEn": "Shoot type",
+      "briefLabelAr": "نوع التصوير"
+    },
+    {
+      "id": "people",
+      "labelEn": "People in the shoot",
+      "labelAr": "الأشخاص في التصوير",
+      "choices": [
+        {
+          "id": "none",
+          "labelEn": "None",
+          "labelAr": "لا أحد"
+        },
+        {
+          "id": "hands",
+          "labelEn": "Hands only",
+          "labelAr": "الأيدي فقط"
+        },
+        {
+          "id": "1",
+          "labelEn": "1 model",
+          "labelAr": "عارض/عارضة واحدة"
+        },
+        {
+          "id": "2",
+          "labelEn": "2 models",
+          "labelAr": "اثنان"
+        },
+        {
+          "id": "3plus",
+          "labelEn": "3 or more",
+          "labelAr": "ثلاثة أو أكثر"
+        }
+      ],
+      "briefLabelEn": "People",
+      "briefLabelAr": "الأشخاص"
+    },
+    {
+      "id": "modesty",
+      "labelEn": "Model look and modesty level",
+      "labelAr": "مظهر العارضات ومستوى الاحتشام",
+      "showIf": {
+        "field": "people",
+        "in": [
+          "1",
+          "2",
+          "3plus"
+        ]
+      },
+      "choices": [
+        {
+          "id": "hijab",
+          "labelEn": "Hijab",
+          "labelAr": "حجاب"
+        },
+        {
+          "id": "nonhijab",
+          "labelEn": "Non-hijab",
+          "labelAr": "بدون حجاب"
+        },
+        {
+          "id": "nofaces",
+          "labelEn": "No faces shown",
+          "labelAr": "دون إظهار الوجوه"
+        },
+        {
+          "id": "notsure",
+          "labelEn": "Not sure yet",
+          "labelAr": "لم أقرّر بعد"
+        }
+      ],
+      "briefLabelEn": "Model look",
+      "briefLabelAr": "مظهر العارضات"
+    },
+    {
+      "id": "styling",
+      "labelEn": "Styling",
+      "labelAr": "التنسيق",
+      "showIf": {
+        "any": [
+          {
+            "field": "people",
+            "in": [
+              "hands",
+              "1",
+              "2",
+              "3plus"
+            ]
+          },
+          {
+            "field": "category",
+            "in": [
+              "food"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "none",
+          "labelEn": "None — products arrive ready to shoot",
+          "labelAr": "لا شيء — تصل المنتجات جاهزة للتصوير"
+        },
+        {
+          "id": "product",
+          "labelEn": "Product or set stylist",
+          "labelAr": "منسّق منتجات أو ديكور"
+        },
+        {
+          "id": "food",
+          "labelEn": "Food stylist",
+          "labelAr": "منسّق طعام",
+          "showIf": {
+            "field": "category",
+            "in": [
+              "food"
+            ]
+          }
+        },
+        {
+          "id": "wardrobe",
+          "labelEn": "Wardrobe and modest stylist",
+          "labelAr": "منسّق أزياء واحتشام",
+          "showIf": {
+            "field": "people",
+            "in": [
+              "1",
+              "2",
+              "3plus"
+            ]
+          }
+        }
+      ],
+      "briefLabelEn": "Styling",
+      "briefLabelAr": "التنسيق"
+    },
+    {
+      "id": "products",
+      "labelEn": "Number of products",
+      "labelAr": "عدد المنتجات",
+      "showIf": {
+        "field": "category",
+        "notIn": [
+          "hospitality",
+          "cars"
+        ]
+      },
+      "choices": [
+        {
+          "id": "upto10",
+          "labelEn": "Up to 10",
+          "labelAr": "حتى ١٠"
+        },
+        {
+          "id": "11to20",
+          "labelEn": "11–20",
+          "labelAr": "١١–٢٠"
+        },
+        {
+          "id": "21to40",
+          "labelEn": "21–40",
+          "labelAr": "٢١–٤٠"
+        },
+        {
+          "id": "more",
+          "labelEn": "More than 40",
+          "labelAr": "أكثر من ٤٠"
+        }
+      ],
+      "briefLabelEn": "Number of products",
+      "briefLabelAr": "عدد المنتجات"
+    },
+    {
+      "id": "shipping",
+      "labelEn": "Anything that needs extra care in shipping?",
+      "labelAr": "هل هناك ما يحتاج عناية خاصة في الشحن؟",
+      "showIf": {
+        "field": "category",
+        "notIn": [
+          "hospitality",
+          "cars"
+        ]
+      },
+      "choices": [
+        {
+          "id": "no",
+          "labelEn": "No, ordinary parcel",
+          "labelAr": "لا، شحنة عادية"
+        },
+        {
+          "id": "perfume",
+          "labelEn": "Perfume, alcohol or aerosol",
+          "labelAr": "عطور أو كحول أو علب مضغوطة"
+        },
+        {
+          "id": "food",
+          "labelEn": "Food or drink",
+          "labelAr": "أطعمة أو مشروبات"
+        },
+        {
+          "id": "notsure",
+          "labelEn": "Not sure — please advise",
+          "labelAr": "لست متأكداً — أرجو النصيحة"
+        }
+      ],
+      "briefLabelEn": "Shipping care",
+      "briefLabelAr": "عناية بالشحن"
+    },
+    {
+      "id": "when",
+      "labelEn": "When do you need the content?",
+      "labelAr": "متى تحتاج المحتوى؟",
+      "choices": [
+        {
+          "id": "ramadan",
+          "labelEn": "For Ramadan and Eid",
+          "labelAr": "لرمضان والعيد"
+        },
+        {
+          "id": "season",
+          "labelEn": "This shoot season (before March)",
+          "labelAr": "هذا الموسم (قبل مارس)"
+        },
+        {
+          "id": "later",
+          "labelEn": "Later in the year",
+          "labelAr": "لاحقاً هذا العام"
+        },
+        {
+          "id": "notsure",
+          "labelEn": "Not sure yet",
+          "labelAr": "لم أحدّد بعد"
+        }
+      ],
+      "briefLabelEn": "Timing",
+      "briefLabelAr": "التوقيت"
+    },
+    {
+      "id": "brand",
+      "type": "text",
+      "labelEn": "Brand name",
+      "labelAr": "اسم العلامة التجارية",
+      "placeholderEn": "Your brand",
+      "placeholderAr": "علامتك التجارية",
+      "briefLabelEn": "Brand",
+      "briefLabelAr": "العلامة التجارية"
+    }
+  ]
+}

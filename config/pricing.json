@@ -1,5 +1,5 @@
 {
-  "_README": "EVERY price on the site comes from this file. Nothing is hard-coded anywhere else. Set `price` values in whole USD. While a price is 0 the site shows 'Price on request' instead of $0, and the quote builder refuses to show a total.",
+  "_README": "EVERY price on the site comes from this file. Nothing is hard-coded anywhere else. Set `price` values in whole USD. While a price is 0 or null the site shows 'Price on request' instead of $0.",
   "currency": "USD",
   "currencySymbol": "$",
   "depositPercent": 50,
@@ -18,11 +18,17 @@
     "_appliesTo": "Pack keys the launch discount applies to. Empty or missing = all priced packs."
   },
   "packs": {
+    "productPack": {
+      "label": "Product pack",
+      "blurb": "Product only, no people. Up to about 15 products, clean and location shots.",
+      "price": null,
+      "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Product-only half or full day, no model or wardrobe cost. Was never the old Starter pack, which included one model."
+    },
     "starter": {
       "label": "Starter",
       "blurb": "Small brand, one model, half a day.",
       "price": 3200,
-      "_price": "Flat price for the Starter pack. Half shoot day, up to ~10 products, 1 model. Derived from a half-day at ~60% of a full day; keeps R39,936 after 15% withholding and 10% commission. Revisit when First Productions quotes a half-day.",
+      "_price": "RETIRED 7 December 2026 — replaced on the page by productPack. Kept only so the old $3,200 derivation is not lost: Flat price for the Starter pack. Half shoot day, up to ~10 products, 1 model. Derived from a half-day at ~60% of a full day; keeps R39,936 after 15% withholding and 10% commission. Revisit when First Productions quotes a half-day.",
       "preset": {
         "products": "upto10",
         "models": "1",
@@ -41,7 +47,7 @@
     },
     "ramadanEid": {
       "label": "Ramadan & Eid Content Pack",
-      "blurb": "1 hero shoot day, 30 finished images, 10 vertical videos. Delivered in about 3 weeks.",
+      "blurb": "Lifestyle with people. One hero shoot day, 30 finished images, 10 vertical videos.",
       "price": 6500,
       "_price": "Flat price for the Ramadan & Eid pack. This is the headline offer.",
       "mostPopular": true,
@@ -71,11 +77,154 @@
   },
   "base": {
     "price": 0,
-    "_price": "Base price the quote builder starts from before any options are added. Equivalent to the Ramadan & Eid pack baseline: 1 shoot day, 1 model, standard location, 30 images, 10 videos."
+    "_price": "Base price a quote starts from before any options are added. Equivalent to the Ramadan & Eid pack baseline: 1 shoot day, 1 model, standard location, 30 images, 10 videos."
   },
   "options": {
+    "category": {
+      "label": "What are we shooting?",
+      "_label": "First question in the brief. Drives which other options show and which pack is suggested. hospitality and cars skip shipping and route to \"Come and shoot in Cape Town\".",
+      "choices": [
+        {
+          "id": "fashion",
+          "label": "Fashion, abaya and modest wear",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. No surcharge expected; wardrobe stylist is a separate line."
+        },
+        {
+          "id": "beauty",
+          "label": "Beauty, skincare and fragrance",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Glass and reflections take longer to light. Surcharge or not?"
+        },
+        {
+          "id": "food",
+          "label": "Food, coffee, dates and sweets",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Food stylist and consumables are separate lines."
+        },
+        {
+          "id": "home",
+          "label": "Home, gifting and lifestyle",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. No surcharge expected."
+        },
+        {
+          "id": "hospitality",
+          "label": "Hospitality and travel",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Shot on location, not shipped. Quoted per project."
+        },
+        {
+          "id": "cars",
+          "label": "Cars and outdoor gear",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Shot on location, not shipped. Permits and vehicle handling add cost."
+        },
+        {
+          "id": "other",
+          "label": "Something else",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Quoted per project."
+        }
+      ]
+    },
+    "shootType": {
+      "label": "Shoot type",
+      "choices": [
+        {
+          "id": "productOnly",
+          "label": "Product only (clean tabletop or studio)",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Base for the Product pack."
+        },
+        {
+          "id": "productLocation",
+          "label": "Product in a Cape Town location",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Adds transport and permit time."
+        },
+        {
+          "id": "lifestyle",
+          "label": "Lifestyle with people",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Adds casting, model fees and wardrobe."
+        },
+        {
+          "id": "campaign",
+          "label": "Full campaign (photo and video)",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Full day minimum, larger crew."
+        }
+      ]
+    },
+    "people": {
+      "label": "People in the shoot",
+      "_label": "Modesty and wardrobe-stylist options only show when this is not \"none\".",
+      "choices": [
+        {
+          "id": "none",
+          "label": "None",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. No model cost."
+        },
+        {
+          "id": "hands",
+          "label": "Hands only",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Hand model half rate?"
+        },
+        {
+          "id": "1",
+          "label": "1 model",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Model fee for one."
+        },
+        {
+          "id": "2",
+          "label": "2 models",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Model fee for two."
+        },
+        {
+          "id": "3plus",
+          "label": "3 or more",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Final count confirmed in the quote."
+        }
+      ]
+    },
+    "styling": {
+      "label": "Styling",
+      "_label": "food shows only for the Food category; wardrobe shows only when people are chosen.",
+      "choices": [
+        {
+          "id": "none",
+          "label": "None",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Client ships products ready to shoot."
+        },
+        {
+          "id": "product",
+          "label": "Product or set stylist",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Half or full day rate."
+        },
+        {
+          "id": "food",
+          "label": "Food stylist",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Day rate plus consumables. Shows for Food only."
+        },
+        {
+          "id": "wardrobe",
+          "label": "Wardrobe and modest stylist",
+          "price": null,
+          "_price": "CONFIRM: price not set. Renders as 'Price on request' until you fill it in. Day rate. Shows when people are chosen."
+        }
+      ]
+    },
     "products": {
-      "label": "Products or looks",
+      "label": "Number of products",
       "choices": [
         {
           "id": "upto10",
@@ -92,46 +241,6 @@
         {
           "id": "21to40",
           "label": "21–40",
-          "price": 0,
-          "_price": "Added to base."
-        }
-      ]
-    },
-    "models": {
-      "label": "Models",
-      "choices": [
-        {
-          "id": "1",
-          "label": "1 model",
-          "price": 0,
-          "_price": "Added to base. Model fee for one model for the shoot day."
-        },
-        {
-          "id": "2",
-          "label": "2 models",
-          "price": 0,
-          "_price": "Added to base."
-        },
-        {
-          "id": "3plus",
-          "label": "3 or more",
-          "price": 0,
-          "_price": "Added to base. Final count confirmed in the quote."
-        }
-      ]
-    },
-    "styling": {
-      "label": "Styling",
-      "choices": [
-        {
-          "id": "standard",
-          "label": "Standard styling",
-          "price": 0,
-          "_price": "Added to base."
-        },
-        {
-          "id": "modest",
-          "label": "Modest styling specialist (hijab styling included)",
           "price": 0,
           "_price": "Added to base."
         }
@@ -306,6 +415,6 @@
     "images": 30,
     "videos": 10,
     "editRounds": 2,
-    "_editRounds": "Two rounds, set 25 November 2026. A round means adjusting agreed work in the shot list, not re-shooting to a new brief. Stated in /terms/ clause 7 and on the Approvals section \u2014 change all three together."
+    "_editRounds": "Two rounds, set 25 November 2026. A round means adjusting agreed work in the shot list, not re-shooting to a new brief. Stated in /terms/ clause 7 and on the Approvals section — change all three together."
   }
 }

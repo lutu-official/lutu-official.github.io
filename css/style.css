@@ -231,3 +231,103 @@ details p{font-size:.9rem;color:var(--ink-soft);margin-top:.8rem;max-width:68ch}
 .prose h2:first-of-type{margin-top:0}
 .prose p,.prose li{font-size:.95rem;color:var(--ink-soft);margin-bottom:1rem}
 .prose ul{margin-inline-start:1.2rem}
+
+/* ── category brief form ───────────────────────────────────────────── */
+.brief{
+  margin-top:2.5rem;
+  display:grid;
+  gap:clamp(1.5rem,4vw,3rem);
+  grid-template-columns:1fr;
+  align-items:start;
+}
+@media (min-width:860px){ .brief{grid-template-columns:1fr 1fr} }
+
+.brief__row{margin-bottom:1.25rem}
+.brief__row label{
+  display:block;
+  font-family:var(--sans);
+  font-size:.8rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--sand-deep);
+  margin-bottom:.5rem;
+}
+.brief__row select,
+.brief__row input[type="text"]{
+  width:100%;
+  padding:.85rem 1rem;
+  font:inherit;
+  font-size:1rem;
+  color:var(--offwhite);
+  background:rgba(250,247,242,.06);
+  border:1px solid rgba(250,247,242,.22);
+  border-radius:2px;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.brief__row select{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23CDBFA8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size:12px 8px;
+  background-position:right 1rem center;
+  background-repeat:no-repeat;
+  padding-right:2.75rem;
+}
+[dir="rtl"] .brief__row select{
+  background-position:left 1rem center;
+  padding-right:1rem;
+  padding-left:2.75rem;
+}
+.brief__row select option{color:#1A1816;background:#FAF7F2}
+.brief__row select:focus-visible,
+.brief__row input:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+
+.brief__out{
+  border:1px solid rgba(250,247,242,.18);
+  border-radius:2px;
+  padding:clamp(1.25rem,3vw,2rem);
+}
+.brief__route{
+  font-family:var(--sans);
+  font-size:.95rem;
+  line-height:1.6;
+  color:var(--sand);
+  border-left:2px solid var(--teal-light);
+  padding-left:1rem;
+  margin-bottom:1.5rem;
+}
+[dir="rtl"] .brief__route{
+  border-left:0;
+  border-right:2px solid var(--teal-light);
+  padding-left:0;
+  padding-right:1rem;
+}
+.brief__heading{font-size:1.25rem;margin-bottom:.75rem}
+.brief__pre{
+  font-family:var(--sans);
+  font-size:.95rem;
+  line-height:1.75;
+  color:var(--sand);
+  white-space:pre-wrap;
+  word-break:break-word;
+  margin:0;
+}
+[dir="rtl"] .brief__pre{text-align:right}
+.brief__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+
+/* ── category cards ───────────────────────────────────────────────── */
+.card--cat{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card--cat h3{
+  margin:0;
+  padding:1.25rem 1.5rem .25rem;
+  font-size:1.15rem;
+  line-height:1.35;
+}
+.card--cat .ph-label{padding:0 1.5rem 1.25rem;margin-top:.4rem}
+.cat__media{background:var(--sand);line-height:0}
+.cat__media img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+}
