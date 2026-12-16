@@ -32,7 +32,12 @@ Then open http://localhost:8000 and http://localhost:8000/ar/
 
 ## Change the prices
 
-All of them are in `config/pricing.json`. Nothing is hard-coded anywhere else.
+All of them are in `config/pricing.json`, with one exception: the JSON-LD
+`Offer` price in `index.html` and `ar/index.html` is hard-coded, because
+structured data has to be in the HTML for a crawler to read it. It currently
+says 5500, the launch rate, with `priceValidUntil` set to the booking
+deadline. Change a pack price or the launch discount and you must change
+those two by hand too.
 
 - Every price is in whole US dollars. While a price is `0`, the site shows **"Price on request"**
   instead of `$0`. That is deliberate — set the
